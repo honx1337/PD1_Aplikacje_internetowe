@@ -206,3 +206,22 @@ footer {
     font-weight: bold;
     text-shadow: 0 0 5px rgba(243, 230, 0, 0.5);
 }
+
+.blackwall-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.blackwall-main-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.blackwall-layout header,
+.blackwall-layout footer,
+.blackwall-layout main {
+  position: relative;
+  z-index: 10;
+}
