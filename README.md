@@ -13,7 +13,8 @@
 Zdjęcia pobrane z [Cyberpunk Wiki](https://cyberpunk.fandom.com/wiki/Cyberpunk_Wiki), własność CD PROJEKT RED oraz R.TALLSORIAN GAMES
 
 
-Notatka od autora: 3 funkcjonalnością wymaganą przez zadanie jest drobne ARG zamieszczone w stronie
+Notatka od autora: trzecią funkcjonalnością wymaganą przez zadanie jest drobne ARG zamieszczone w stronie
+
 Rozwiązanie:
 * Na stronie "Szukasz pracy?" kliknąć w napis *Vos Videmus* w stopce strony
 * Na stronie "Słynni Agenci" trzykrotnie kliknąć w zdjęcie Bryce'a Mosleya (w tym wykorzystano useState)
