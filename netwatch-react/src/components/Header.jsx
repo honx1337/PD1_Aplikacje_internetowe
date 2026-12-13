@@ -25,7 +25,7 @@ export default function Header({ currentPage, setCurrentPage, vosClicked }) {
   return (
     <header>
       <div className="brand-container">
-        <img src="/NetWatch_Logo_CP2077.webp" alt="Netwatch - Vos Videmus" />
+        <img src="NetWatch_Logo_CP2077.webp" alt="Netwatch - Vos Videmus" />
         <div className="brand-text">
           <h1>Netwatch</h1>
           <p>Vos Videmus</p>
