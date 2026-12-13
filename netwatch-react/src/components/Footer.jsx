@@ -20,7 +20,7 @@ export default function Footer({ currentPage, onVosClick, bryceTripleClicked }) 
     setTimeout(() => setHighlightVos(false), 300);
   };
 
-  if (bryceTripleClicked) {
+  if (bryceTripleClicked && currentPage !== 'oferta') {
     return (
       <footer>
         <p style={{ color: '#0055ff', fontWeight: 'bold' }}>

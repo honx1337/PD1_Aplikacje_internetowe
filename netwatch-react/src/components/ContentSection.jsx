@@ -309,7 +309,7 @@ export default function ContentSection({ currentPage, vosClicked }) {
         </div>
       )}
 
-      <div className="login-card" style={step === 'breached' ? { maxWidth: '700px' } : undefined}>
+      <div className={`login-card ${step === 'breached' ? 'breached-card' : ''}`}>
         {step === 'login' && (
           <form onSubmit={handleLoginSubmit}>
             <div className="input-group">
@@ -375,55 +375,41 @@ export default function ContentSection({ currentPage, vosClicked }) {
         )}
 
         {step === 'breached' && (
-          <>
-            <h2
-              style={{
-                color: '#00ff66',
-                borderColor: '#00ff66',
-                textShadow: '0 0 10px rgba(0,255,102,0.6)',
-              }}
-            >
-              BLACKWALL REACHED
-            </h2>
-            <div
-              style={{
-                position: 'relative',
-                width: '100%',
-                paddingBottom: '56.25%',
-                marginBottom: '20px',
-              }}
-            >
-              <iframe
-                src="https://www.youtube.com/embed/7MR49w84OHY?autoplay=1"
-                title="Blackwall Reached"
+            <>
+              <h2
                 style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: '100%',
-                  border: '2px solid #55ead4',
+                  color: '#00ff66',
+                  borderColor: '#00ff66',
+                  textShadow: '0 0 10px rgba(0,255,102,0.6)',
                 }}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-            <p
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                color: '#55ead4',
-                fontSize: '0.95rem',
-                lineHeight: 1.5,
-                textShadow: '0 0 5px rgba(85,234,212,0.5)',
-              }}
-            >
-              Gratuluję. Teraz skontaktuj się z administratorem i podaj mu hasło Magenta, a
-              dostaniesz nagrodę.
-            </p>
-          </>
-        )}
-      </div>
+              >
+                BLACKWALL REACHED
+              </h2>
+              <div className="video-responsive-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/7MR49w84OHY?autoplay=1"
+                  title="Blackwall Reached"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+
+              <p
+                style={{
+                  fontFamily: "'JetBrains Mono', monospace",
+                  color: '#55ead4',
+                  fontSize: '0.95rem',
+                  lineHeight: 1.5,
+                  textShadow: '0 0 5px rgba(85,234,212,0.5)',
+                  marginBottom: 0,
+                }}
+              >
+                Gratuluję.
+              </p>
+            </>
+          )}
+        </div>
     </div>
   );
 }
