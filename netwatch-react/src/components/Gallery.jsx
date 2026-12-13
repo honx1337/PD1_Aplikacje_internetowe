@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 
 export default function Gallery({ vosClicked, onBryceTripleClick }) {
   const [bryceGlitched, setBryceGlitched] = useState(false);
-  const clickCountRef = useRef(0);
+  const [clickCount, setClickCount] = useState(0);
+
   const clickTimerRef = useRef(null);
   const resetTimerRef = useRef(null);
 
@@ -14,27 +15,32 @@ export default function Gallery({ vosClicked, onBryceTripleClick }) {
   }, []);
 
   const handleBryceClick = () => {
-    clickCountRef.current += 1;
     clearTimeout(clickTimerRef.current);
 
-    clickTimerRef.current = setTimeout(() => {
-      clickCountRef.current = 0;
-    }, 800);
+    setClickCount((prev) => {
+      const nextCount = prev + 1;
 
-    if (clickCountRef.current === 3) {
-      clickCountRef.current = 0;
-      clearTimeout(clickTimerRef.current);
+      if (nextCount === 3) {
+        onBryceTripleClick();
 
-      onBryceTripleClick();
+        clearTimeout(resetTimerRef.current);
+        setBryceGlitched(true);
 
-      clearTimeout(resetTimerRef.current);
-      setBryceGlitched(true);
+        const randomDelay = Math.floor(Math.random() * (3000 - 1000 + 1)) + 1000;
+        resetTimerRef.current = setTimeout(() => {
+          setBryceGlitched(false);
+        }, randomDelay);
 
-      const randomDelay = Math.floor(Math.random() * (3000 - 1000 + 1)) + 1000;
-      resetTimerRef.current = setTimeout(() => {
-        setBryceGlitched(false);
-      }, randomDelay);
-    }
+        return 0; // Resetujemy stan licznika po 3. kliknięciu
+      }
+
+      // Jeśli nie było 3 kliknięć w ciągu 800 ms, zerujemy licznik
+      clickTimerRef.current = setTimeout(() => {
+        setClickCount(0);
+      }, 800);
+
+      return nextCount;
+    });
   };
 
   return (
